@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="ceramic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAMMA (لمة) — Party Trivia &amp; Feud Showdown</title>
+  <meta name="description" content="LAMMA (لمة): An explosive ceramic studio party trivia &amp; Family Feud showdown with 48 real-photo categories, a 6-ring Orbital Board, 3 lifelines, and 1,000-pt Core Blitz." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="bonus-toast" class="bonus-toast" role="status" aria-live="polite"></div>
+
+  <div id="app">
+    <!-- ==================== 1. PURE ANIMATED GAMEY HOME SCREEN ==================== -->
+    <main id="screen-lobby" class="screen lobby-screen">
+      <!-- Alive Spinning Ceramic Rings, Orbiting Dots & Floating Shapes -->
+      <div class="lobby-ambient" aria-hidden="true">
+        <svg class="lobby-ambient-svg" viewBox="0 0 1000 1000" fill="none">
+          <defs>
+            <radialGradient id="lamma-amb-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.12" />
+              <stop offset="48%" stop-color="var(--warm)" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="var(--bg)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <circle cx="500" cy="500" r="460" fill="url(#lamma-amb-glow)" />
+
+          <!-- Ring 1: Outer Dashed Ring + Pulsing Glazed Nodes spinning CLOCKWISE -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 500 500" to="360 500 500" dur="24s" repeatCount="indefinite" />
+            <circle cx="500" cy="500" r="425" stroke="var(--ink)" stroke-opacity="0.11" stroke-width="2.5" stroke-dasharray="14 16" stroke-linecap="round" />
+            <circle cx="500" cy="75" r="10" fill="var(--accent)" fill-opacity="0.82">
+              <animate attributeName="r" values="8.5;13;8.5" dur="2.6s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="925" cy="500" r="10" fill="var(--warm)" fill-opacity="0.82">
+              <animate attributeName="r" values="8.5;13;8.5" dur="2.6s" begin="0.65s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="500" cy="925" r="10" fill="var(--sage)" fill-opacity="0.82">
+              <animate attributeName="r" values="8.5;13;8.5" dur="2.6s" begin="1.3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="75" cy="500" r="10" fill="var(--gold)" fill-opacity="0.9">
+              <animate attributeName="r" values="8.5;13;8.5" dur="2.6s" begin="1.95s" repeatCount="indefinite" />
+            </circle>
+          </g>
+
+          <!-- Ring 2: Colored Ceramic Game-Wheel Arcs spinning CLOCKWISE -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 500 500" to="360 500 500" dur="15s" repeatCount="indefinite" />
+            <circle cx="500" cy="500" r="348" stroke="var(--ink)" stroke-opacity="0.07" stroke-width="1.8" />
+            <path d="M500 152 A348 348 0 0 1 746 254" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M848 500 A348 348 0 0 1 746 746" stroke="var(--warm)" stroke-opacity="0.45" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M500 848 A348 348 0 0 1 254 746" stroke="var(--sage)" stroke-opacity="0.45" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M152 500 A348 348 0 0 1 254 254" stroke="var(--gold)" stroke-opacity="0.52" stroke-width="7.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Ring 3: Inner Dotted Orbit spinning COUNTER-CLOCKWISE with orbiting beads -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="360 500 500" to="0 500 500" dur="19s" repeatCount="indefinite" />
+            <circle cx="500" cy="500" r="258" stroke="var(--ink)" stroke-opacity="0.11" stroke-width="2.2" stroke-dasharray="4 15" stroke-linecap="round" />
+            <circle cx="682" cy="318" r="7.5" fill="var(--warm)" fill-opacity="0.72" />
+            <circle cx="318" cy="682" r="7.5" fill="var(--accent)" fill-opacity="0.72" />
+            <circle cx="318" cy="318" r="6" fill="var(--gold)" fill-opacity="0.8" />
+            <circle cx="682" cy="682" r="6" fill="var(--sage)" fill-opacity="0.75" />
+          </g>
+
+          <!-- Subtle Axis Lines -->
+          <g stroke="var(--ink)" stroke-opacity="0.05" stroke-width="1.2">
+            <line x1="500" y1="80" x2="500" y2="920" />
+            <line x1="80" y1="500" x2="920" y2="500" />
+          </g>
+        </svg>
+
+        <!-- Floating Kinetic Perimeter Ceramic Game Shapes (Native SVG + CSS animation) -->
+        <div class="floating-shapes">
+          <!-- Spinning 4-point Sparkle (Top Left) -->
+          <svg class="f-shape f-shape-1" viewBox="0 0 44 44" fill="none">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="0 22 22" to="360 22 22" dur="8s" repeatCount="indefinite" />
+              <path d="M22 3 L26.5 17.5 L41 22 L26.5 26.5 L22 41 L17.5 26.5 L3 22 L17.5 17.5 Z" fill="var(--gold)" opacity="0.85" />
+            </g>
+          </svg>
+          <!-- Bobbing Ceramic Donut Ring (Top Right) -->
+          <svg class="f-shape f-shape-2" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="14" stroke="var(--warm)" stroke-width="7" opacity="0.68">
+              <animate attributeName="r" values="12.5;15.5;12.5" dur="3.6s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+          <!-- Rotating Rounded Diamond (Mid Left) -->
+          <svg class="f-shape f-shape-3" viewBox="0 0 42 42" fill="none">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="0 21 21" to="360 21 21" dur="10s" repeatCount="indefinite" />
+              <rect x="10" y="10" width="22" height="22" rx="6" fill="var(--accent)" opacity="0.62" />
+            </g>
+          </svg>
+          <!-- Spinning 4-point Sparkle (Mid Right) -->
+          <svg class="f-shape f-shape-4" viewBox="0 0 40 40" fill="none">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="360 20 20" to="0 20 20" dur="7s" repeatCount="indefinite" />
+              <path d="M20 3 L24 16 L37 20 L24 24 L20 37 L16 24 L3 20 L16 16 Z" fill="var(--sage)" opacity="0.78" />
+            </g>
+          </svg>
+          <!-- Tilting Glazed Pill (Bottom Left) -->
+          <svg class="f-shape f-shape-5" viewBox="0 0 54 28" fill="none">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="-16 27 14;16 27 14;-16 27 14" dur="5.5s" repeatCount="indefinite" />
+              <rect x="4" y="6" width="46" height="16" rx="8" fill="var(--warm)" opacity="0.58" />
+            </g>
+          </svg>
+          <!-- Spinning Dashed Ceramic Wheel (Bottom Right) -->
+          <svg class="f-shape f-shape-6" viewBox="0 0 46 46" fill="none">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="0 23 23" to="360 23 23" dur="9s" repeatCount="indefinite" />
+              <circle cx="23" cy="23" r="14" stroke="var(--accent)" stroke-width="6" stroke-dasharray="20 9" stroke-linecap="round" opacity="0.7" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Slim Game-Studio Top Bar -->
+      <header class="studio-topbar">
+        <div class="brand-chip" aria-label="LAMMA لمة">
+          <span class="brand-chip-dot" aria-hidden="true"></span>
+          <span class="brand-chip-en">LAMMA</span>
+          <span class="brand-chip-ar" dir="rtl">لمة</span>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Game Controls">
+          <button id="btn-lobby-theme" type="button" class="pill-btn theme-pill-btn" title="Switch Palette">
+            <span class="palette-dots" aria-hidden="true">
+              <span class="p-dot p-dot-1"></span>
+              <span class="p-dot p-dot-2"></span>
+              <span class="p-dot p-dot-3"></span>
+            </span>
+            <span class="theme-pill-label" data-theme-label>Kiln Ceramic</span>
+          </button>
+
+          <button id="btn-lobby-sfx" type="button" class="pill-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path class="sfx-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path class="sfx-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span class="sfx-pill-text">SFX</span>
+          </button>
+
+          <button id="btn-lobby-settings" type="button" class="pill-btn" title="Settings">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span data-i18n="settings">Settings</span>
+          </button>
+
+          <button id="btn-lobby-rules" type="button" class="pill-btn pill-btn-accent-soft" title="How to Play">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span data-i18n="howToPlay">How to Play</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Explosive Combined LAMMA + لمة Hero Centerpiece -->
+      <section class="lobby-hero" aria-label="LAMMA Welcome">
+        <div class="hero-kicker-badge" data-i18n="partyEdition">PARTY HOST SHOWDOWN</div>
+
+        <!-- Unified Explosive 3D Ceramic Wordmark: LAMMA with لمة Seal Attached Right Together! -->
+        <h1 class="hero-wordmark" aria-label="LAMMA لمة" dir="ltr">
+          <svg class="wordmark-svg" viewBox="0 0 820 198" role="img" aria-label="LAMMA لمة">
+            <defs>
+              <linearGradient id="lamma-hero-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--logo-top)" />
+                <stop offset="100%" stop-color="var(--logo-bot)" />
+              </linearGradient>
+              <linearGradient id="lamma-hero-seal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--warm)" />
+                <stop offset="100%" stop-color="var(--warm-deep)" />
+              </linearGradient>
+              <filter id="lamma-hero-shadow" x="-10%" y="-15%" width="120%" height="145%">
+                <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="rgba(30,22,14,0.18)" />
+              </filter>
+            </defs>
+
+            <!-- Playful Kinetic Sparkles around the Wordmark -->
+            <g class="logo-spark-1">
+              <path d="M36 42 L41 55 L54 60 L41 65 L36 78 L31 65 L18 60 L31 55 Z" fill="var(--gold)" />
+            </g>
+            <g class="logo-spark-2">
+              <circle cx="72" cy="30" r="5.5" fill="var(--accent)" />
+              <circle cx="640" cy="170" r="5" fill="var(--sage)" />
+            </g>
+
+            <!-- Explosive 3D Extruded Ceramic Wordmark Group -->
+            <g filter="url(#lamma-hero-shadow)">
+              <!-- Deep Tactile 3D Ceramic Extrusion Layer (+6, +9) -->
+              <g class="wordmark-extrude" transform="translate(5, 9)" font-family="'Lilita One', 'Fredoka', sans-serif" font-size="136" font-weight="400" text-anchor="middle">
+                <text x="115" y="148" transform="rotate(-3.5 115 112)" fill="var(--logo-extrude)" stroke="var(--logo-extrude)" stroke-width="14" stroke-linejoin="round">L</text>
+                <text x="225" y="148" transform="rotate(2.2 225 112)" fill="var(--logo-extrude)" stroke="var(--logo-extrude)" stroke-width="14" stroke-linejoin="round">A</text>
+                <text x="355" y="148" transform="rotate(-1.8 355 112)" fill="var(--logo-extrude)" stroke="var(--logo-extrude)" stroke-width="14" stroke-linejoin="round">M</text>
+                <text x="488" y="148" transform="rotate(2.2 488 112)" fill="var(--logo-extrude)" stroke="var(--logo-extrude)" stroke-width="14" stroke-linejoin="round">M</text>
+                <text x="605" y="148" transform="rotate(-3 605 112)" fill="var(--logo-extrude)" stroke="var(--logo-extrude)" stroke-width="14" stroke-linejoin="round">A</text>
+              </g>
+
+              <!-- Front Glazed Chunky Ceramic Letters (Playful Bouncy Tilt) -->
+              <g font-family="'Lilita One', 'Fredoka', sans-serif" font-size="136" font-weight="400" text-anchor="middle">
+                <text x="115" y="148" transform="rotate(-3.5 115 112)" fill="var(--accent)" stroke="var(--surface-elevated)" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">L</text>
+                <text x="225" y="148" transform="rotate(2.2 225 112)" fill="url(#lamma-hero-fill)" stroke="var(--surface-elevated)" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">A</text>
+                <text x="355" y="148" transform="rotate(-1.8 355 112)" fill="url(#lamma-hero-fill)" stroke="var(--surface-elevated)" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">M</text>
+                <text x="488" y="148" transform="rotate(2.2 488 112)" fill="url(#lamma-hero-fill)" stroke="var(--surface-elevated)" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">M</text>
+                <text x="605" y="148" transform="rotate(-3 605 112)" fill="var(--gold)" stroke="var(--surface-elevated)" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill">A</text>
+              </g>
+
+              <!-- Unified Attached Ceramic Seal Badge: لمة (Right alongside LAMMA!) -->
+              <g class="logo-arabic-badge" transform="translate(656, 36) rotate(7)">
+                <!-- Subtle 3D Glaze Lip -->
+                <rect x="3" y="6" width="134" height="84" rx="26" fill="var(--warm-deep)" />
+                <!-- Glazed Terracotta Enamel Badge -->
+                <rect x="0" y="0" width="134" height="84" rx="26" fill="url(#lamma-hero-seal)" stroke="var(--surface-elevated)" stroke-width="5.5" />
+                <!-- Specular Top Gloss Highlight -->
+                <path d="M24 12 H110" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="4" stroke-linecap="round" />
+                <!-- Crisp Sculpted Calligraphic لمة (Right-to-Left: لـ + ـمـ + ـة) -->
+                <path d="M100,20 L100,48 C100,56 93,60 83,60 L35,60" fill="none" stroke="#FFFEFA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M78,60 C78,44 59,44 59,60 C59,69 78,69 78,60 Z" fill="var(--warm)" stroke="#FFFEFA" stroke-width="7.2" stroke-linejoin="round" />
+                <path d="M38,60 L38,39 C23,40 20,51 24,57 C27,60.5 33,60 38,60 Z" fill="var(--warm)" stroke="#FFFEFA" stroke-width="7.2" stroke-linejoin="round" />
+                <!-- Twin Golden Glaze Dots above ة -->
+                <circle cx="24" cy="28" r="4.2" fill="#FFE082" />
+                <circle cx="37" cy="28" r="4.2" fill="#FFE082" />
+              </g>
+            </g>
+          </svg>
+        </h1>
+
+        <p class="hero-tagline" data-i18n="heroTagline">
+          Gather the room! Draft 6 real-photo packs, conquer the 6-ring board &amp; crack the 1,000-pt Feud Core.
+        </p>
+
+        <!-- Chunky Tactile Game-Show CTAs -->
+        <div class="hero-cta-row">
+          <button id="btn-to-draft" type="button" class="btn btn-primary btn-hero">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <svg class="svg-ico btn-play-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.8v14.4c0 .9 1 1.4 1.8.9l11.2-7.2c.7-.4.7-1.4 0-1.8L8.8 3.9C8 3.4 7 3.9 7 4.8z" />
+            </svg>
+            <span data-i18n="playNow">PLAY NOW</span>
+          </button>
+
+          <button id="btn-quick-start" type="button" class="btn btn-porcelain btn-hero">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="13 2 3 14 11.5 14 10.5 22 21 10 12.5 10 13 2" />
+            </svg>
+            <span data-i18n="quickMatch">QUICK MATCH</span>
+          </button>
+        </div>
+
+        <!-- Clean Game Highlights Strip -->
+        <div class="hero-spec-strip" aria-label="Game highlights">
+          <span class="spec-item"><span class="spec-dot dot-cobalt"></span><span data-i18n="specPacks">53 Photo Packs</span></span>
+          <span class="spec-sep" aria-hidden="true">&middot;</span>
+          <span class="spec-item"><span class="spec-dot dot-warm"></span><span data-i18n="specPerks">3 Lifelines</span></span>
+          <span class="spec-sep" aria-hidden="true">&middot;</span>
+          <span class="spec-item"><span class="spec-dot dot-sage"></span><span data-i18n="specCore">1,000-pt Feud Core</span></span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 2. CATEGORY DRAFT & TEAM SETUP SCREEN ==================== -->
+    <section id="screen-draft" class="screen draft-screen hidden">
+      <div class="draft-header">
+        <div class="draft-header-left">
+          <button id="btn-draft-back" type="button" class="pill-btn">
+            <svg class="svg-ico dir-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span data-i18n="home">Home</span>
+          </button>
+          <div class="mini-brand-lockup" aria-label="LAMMA لمة" dir="ltr">
+            <span class="mini-brand-en">LAMMA</span>
+            <span class="mini-brand-ar" dir="rtl">لمة</span>
+          </div>
+        </div>
+
+        <div class="draft-header-center">
+          <h2 class="draft-title" data-i18n="draftTitle">DRAFT 6 PACKS</h2>
+          <p class="draft-subtitle" data-i18n="draftSubtitle">Set your teams below, then pick 3 packs each to build the Orbital Ring</p>
+        </div>
+
+        <div class="draft-header-actions">
+          <button id="btn-draft-theme" type="button" class="pill-btn theme-pill-btn" title="Switch Palette">
+            <span class="palette-dots" aria-hidden="true">
+              <span class="p-dot p-dot-1"></span>
+              <span class="p-dot p-dot-2"></span>
+              <span class="p-dot p-dot-3"></span>
+            </span>
+            <span class="theme-pill-label" data-theme-label>Kiln Ceramic</span>
+          </button>
+          <button id="btn-draft-random" type="button" class="pill-btn">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+            <span data-i18n="randomFill">Random Fill</span>
+          </button>
+          <button id="btn-draft-clear" type="button" class="pill-btn">
+            <span data-i18n="clear">Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Team Names & 8-Color Glaze Swatches -->
+      <div class="draft-teams-bar" aria-label="Teams Setup">
+        <div class="team-setup-card" id="setup-card-0" style="--team-accent: var(--t1);">
+          <div class="team-setup-top">
+            <label for="input-team-0" class="team-setup-label" data-i18n="team1Label">TEAM 1</label>
+            <span id="setup-badge-0" class="team-glaze-chip">COBALT</span>
+          </div>
+          <div class="team-setup-inputs">
+            <input id="input-team-0" class="text-input" type="text" maxlength="20" value="TEAM ONE" placeholder="Team 1 Name" />
+            <div class="color-swatches" id="swatches-0" aria-label="Team 1 Color"></div>
+          </div>
+        </div>
+
+        <div class="teams-vs-badge" aria-hidden="true">VS</div>
+
+        <div class="team-setup-card" id="setup-card-1" style="--team-accent: var(--t2);">
+          <div class="team-setup-top">
+            <label for="input-team-1" class="team-setup-label" data-i18n="team2Label">TEAM 2</label>
+            <span id="setup-badge-1" class="team-glaze-chip">TERRACOTTA</span>
+          </div>
+          <div class="team-setup-inputs">
+            <input id="input-team-1" class="text-input" type="text" maxlength="20" value="TEAM TWO" placeholder="Team 2 Name" />
+            <div class="color-swatches" id="swatches-1" aria-label="Team 2 Color"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky 6-Slot Draft Tray -->
+      <div class="draft-slots-bar">
+        <div class="draft-team-slots">
+          <div class="draft-team-head" id="draft-t0-head">TEAM ONE (0/3)</div>
+          <div class="slot-pills" id="draft-t0-slots"></div>
+        </div>
+
+        <div class="draft-launch-wrap">
+          <button id="btn-launch-arena" type="button" class="btn btn-primary btn-launch" disabled>
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span data-i18n="launchArena">LAUNCH ARENA</span>
+            <svg class="svg-ico dir-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="draft-team-slots right">
+          <div class="draft-team-head" id="draft-t1-head">TEAM TWO (0/3)</div>
+          <div class="slot-pills" id="draft-t1-slots"></div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Live Search -->
+      <div class="draft-controls">
+        <div class="filter-tabs" id="draft-filters">
+          <button type="button" class="filter-tab active" data-group="all" data-i18n="filterAll">All (53)</button>
+          <button type="button" class="filter-tab" data-group="gaming"><span class="tab-dot dot-cobalt"></span><span data-i18n="filterGaming">Gaming (18)</span></button>
+          <button type="button" class="filter-tab" data-group="music"><span class="tab-dot dot-berry"></span><span data-i18n="filterMusic">Music &amp; Songs (7)</span></button>
+          <button type="button" class="filter-tab" data-group="pop"><span class="tab-dot dot-warm"></span><span data-i18n="filterPop">Pop Culture (12)</span></button>
+          <button type="button" class="filter-tab" data-group="knowledge"><span class="tab-dot dot-sage"></span><span data-i18n="filterKnowledge">World &amp; Knowledge (16)</span></button>
+        </div>
+        <div class="search-box">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="draft-search" class="text-input search-input" type="search" aria-label="Search categories" placeholder="Search 53 packs (Guess the Song, CAS, TV Girl, Tame Impala, F1)..." />
+        </div>
+      </div>
+
+      <div id="cat-grid" class="cat-grid"></div>
+    </section>
+
+    <!-- ==================== 3. ORBITAL ARENA SCREEN ==================== -->
+    <section id="screen-arena" class="screen arena-screen hidden">
+      <div class="scoreboard-bar">
+        <!-- Team 1 HUD -->
+        <div id="hud-0" class="team-hud left active-turn" style="--hud-color: var(--t1);">
+          <div id="score-pop-0" class="score-pop-anchor" aria-hidden="true"></div>
+          <div class="hud-meta">
+            <div class="hud-name-row">
+              <span class="hud-color-dot" aria-hidden="true"></span>
+              <span id="hud-name-0" class="hud-name">TEAM ONE</span>
+              <span id="hud-volt-0" class="voltage-badge">1.0x</span>
+            </div>
+            <div id="hud-perks-0" class="hud-perks"></div>
+          </div>
+          <div class="hud-score-wrap">
+            <div id="hud-score-0" class="hud-score tabular">0</div>
+            <div class="score-nudge">
+              <button type="button" class="nudge-btn" data-team="0" data-delta="-100" aria-label="Subtract 100 from Team 1">-100</button>
+              <button type="button" class="nudge-btn" data-team="0" data-delta="100" aria-label="Add 100 to Team 1">+100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Match Controls -->
+        <div class="center-hud">
+          <div class="turn-pill" id="turn-indicator">
+            <span class="turn-dot" id="turn-dot" style="background:var(--t1);"></span>
+            <span id="turn-text">TEAM ONE'S PICK</span>
+          </div>
+          <div class="board-progress" id="board-progress">0 / 18 NODES CLEARED</div>
+          <div class="hud-tools">
+            <button id="btn-swap-turn" type="button" class="tool-btn" data-i18n="swap">Swap</button>
+            <button id="btn-undo" type="button" class="tool-btn" disabled data-i18n="undo">Undo</button>
+            <button id="btn-arena-theme" type="button" class="tool-btn" title="Switch Palette">
+              <span class="palette-dots mini" aria-hidden="true"><span class="p-dot p-dot-1"></span><span class="p-dot p-dot-2"></span></span>
+              <span data-i18n="theme">Theme</span>
+            </button>
+            <button id="btn-arena-settings" type="button" class="tool-btn" data-i18n="settings">Settings</button>
+            <button id="btn-rules" type="button" class="tool-btn" data-i18n="rules">Rules</button>
+            <button id="btn-sfx-toggle" type="button" class="tool-btn" aria-label="Toggle Sound">SFX: ON</button>
+            <button id="btn-end-match" type="button" class="tool-btn tool-btn-warm" data-i18n="end">End</button>
+          </div>
+        </div>
+
+        <!-- Team 2 HUD -->
+        <div id="hud-1" class="team-hud right" style="--hud-color: var(--t2);">
+          <div id="score-pop-1" class="score-pop-anchor" aria-hidden="true"></div>
+          <div class="hud-meta">
+            <div class="hud-name-row">
+              <span id="hud-volt-1" class="voltage-badge">1.0x</span>
+              <span id="hud-name-1" class="hud-name">TEAM TWO</span>
+              <span class="hud-color-dot" aria-hidden="true"></span>
+            </div>
+            <div id="hud-perks-1" class="hud-perks"></div>
+          </div>
+          <div class="hud-score-wrap">
+            <div id="hud-score-1" class="hud-score tabular">0</div>
+            <div class="score-nudge">
+              <button type="button" class="nudge-btn" data-team="1" data-delta="-100" aria-label="Subtract 100 from Team 2">-100</button>
+              <button type="button" class="nudge-btn" data-team="1" data-delta="100" aria-label="Add 100 to Team 2">+100</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbital-stage">
+        <div class="orbital-wrap">
+          <svg id="orbital-svg" viewBox="-165 -48 1090 858" role="img" aria-label="LAMMA Orbital Trivia Board"></svg>
+        </div>
+
+        <div id="arena-finale-bar" class="arena-finale-bar hidden">
+          <span class="finale-bar-text" data-i18n="allTilesDone">ALL 18 TILES CLEARED! Ready for the Finale?</span>
+          <div class="finale-bar-actions">
+            <button id="btn-finale-blitz" type="button" class="btn btn-primary btn-sm" data-i18n="playCoreBlitz">PLAY CORE BLITZ</button>
+            <button id="btn-finale-end" type="button" class="btn btn-porcelain btn-sm" data-i18n="finishNow">FINISH &amp; SHOW WINNER</button>
+          </div>
+        </div>
+
+        <div class="arena-footer-strip">
+          <div class="bonus-legend">
+            <span><strong data-i18n="sectorLockLbl">SECTOR LOCK</strong>: +400</span>
+            <span><strong data-i18n="arcSurgeLbl">ARC SURGE</strong>: +300/+500/+700</span>
+            <span><strong data-i18n="streakLbl">STREAK</strong>: 1.25x &rarr; 1.5x</span>
+          </div>
+          <div id="arena-ticker" class="ticker-msg">Select any ring node to begin!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VICTORY SCREEN ==================== -->
+    <section id="screen-victory" class="screen victory-screen hidden">
+      <div class="victory-wrap">
+        <div id="victory-sub" class="victory-ribbon">LAMMA CHAMPIONS</div>
+        <h2 id="victory-title" class="victory-title">TEAM ONE WIN!</h2>
+
+        <div class="victory-scores" id="victory-cards"></div>
+
+        <div class="victory-actions">
+          <button id="btn-rematch-draft" type="button" class="btn btn-primary btn-lg">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span data-i18n="newDraft">NEW DRAFT</span>
+          </button>
+          <button id="btn-rematch-quick" type="button" class="btn btn-porcelain btn-lg" data-i18n="quickRematch">QUICK REMATCH</button>
+          <button id="btn-victory-lobby" type="button" class="btn btn-ghost btn-lg" data-i18n="titleScreen">TITLE SCREEN</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== QUESTION STAGE MODAL ==================== -->
+  <div id="modal-question" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="q-cat-name">
+    <div class="modal-card">
+      <div class="q-top-bar">
+        <div class="q-cat-pill">
+          <img id="q-cat-thumb" class="q-cat-thumb" src="" alt="" />
+          <span id="q-cat-name">Minecraft</span>
+          <span id="q-tier-tag" class="q-tier-tag">OUTER RING &bull; 200</span>
+          <span id="q-style-badge" class="q-style-badge hidden">VISUAL CLUE</span>
+        </div>
+        <div class="q-top-right">
+          <div id="q-payout-pill" class="q-payout-pill tabular">PAYOUT: 200 PTS</div>
+          <button id="btn-q-close" type="button" class="icon-close-btn" aria-label="Close question">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="timer-row" id="q-timer-row">
+        <button id="btn-timer-toggle" type="button" class="tool-btn">Pause</button>
+        <div class="timer-track"><div id="q-timer-fill" class="timer-fill"></div></div>
+        <div id="q-timer-clock" class="timer-clock tabular">30s</div>
+        <button id="btn-timer-add" type="button" class="tool-btn">+15s</button>
+      </div>
+
+      <div id="q-status-banners" class="q-status-banners"></div>
+
+      <div class="question-box" dir="ltr">
+        <div id="q-media-stage" class="q-media-stage hidden"></div>
+        <p id="q-text" class="question-text"></p>
+      </div>
+
+      <div class="perks-dock" id="q-perks-dock">
+        <button id="perk-call" type="button" class="perk-btn">
+          <span class="perk-ico-wrap perk-tone-sage">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="perk-btn-info">
+            <strong data-i18n="perkCallTitle">Call a Friend</strong>
+            <span data-i18n="perkCallSub">60s pause &amp; call timer</span>
+          </span>
+        </button>
+
+        <button id="perk-shot" type="button" class="perk-btn">
+          <span class="perk-ico-wrap perk-tone-cobalt">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+          </span>
+          <span class="perk-btn-info">
+            <strong data-i18n="perkShotTitle">Second Shot</strong>
+            <span data-i18n="perkShotSub">Two guesses on this node</span>
+          </span>
+        </button>
+
+        <button id="perk-double" type="button" class="perk-btn">
+          <span class="perk-ico-wrap perk-tone-gold">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="perk-btn-info">
+            <strong data-i18n="perkDoubleTitle">Double Down (2x)</strong>
+            <span data-i18n="perkDoubleSub">2x win / -50% base on miss</span>
+          </span>
+        </button>
+      </div>
+
+      <div id="q-answer-drawer" class="answer-drawer hidden">
+        <div class="answer-label" data-i18n="officialAnswer">OFFICIAL ANSWER</div>
+        <div id="q-answer-val" class="answer-value" dir="ltr"></div>
+        <div id="q-answer-note" class="answer-note" dir="ltr"></div>
+      </div>
+
+      <div id="q-pre-actions" class="q-actions">
+        <button id="btn-use-second-shot" type="button" class="btn btn-primary hidden" data-i18n="useSecondShot">1st Miss &mdash; Use 2nd Shot (15s)</button>
+        <button id="btn-steal-pass" type="button" class="btn btn-porcelain" data-i18n="passForSteal">Pass for Steal (15s)</button>
+        <button id="btn-reveal" type="button" class="btn btn-primary">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span data-i18n="revealAnswer">REVEAL ANSWER</span>
+        </button>
+      </div>
+
+      <div id="q-post-actions" class="q-actions hidden">
+        <button id="btn-award-0" type="button" class="btn btn-t1"></button>
+        <button id="btn-award-1" type="button" class="btn btn-t2"></button>
+        <button id="btn-award-none" type="button" class="btn btn-ghost" data-i18n="burnTile">No One (Burn Tile)</button>
+      </div>
+
+      <div class="shortcut-hint" data-i18n="shortcutHint">KEYS: [SPACE] REVEAL &middot; [T] PAUSE &middot; [1] TEAM 1 &middot; [2] TEAM 2 &middot; [0] BURN</div>
+
+      <!-- Call-a-Friend 60s Overlay -->
+      <div id="call-overlay" class="call-overlay hidden">
+        <div class="call-badge" data-i18n="onAirCall">ON AIR &middot; CALL A FRIEND</div>
+        <div class="call-waves" aria-hidden="true">
+          <div class="call-wave"></div><div class="call-wave"></div><div class="call-wave"></div><div class="call-wave"></div><div class="call-wave"></div>
+        </div>
+        <div id="call-clock" class="call-clock tabular">60</div>
+        <div id="call-question-recap" class="call-recap" dir="ltr"></div>
+        <div class="call-actions">
+          <button id="btn-call-ring" type="button" class="btn btn-porcelain" data-i18n="replayRing">Replay Ring</button>
+          <button id="btn-call-end" type="button" class="btn btn-primary" data-i18n="hangUp">Hang Up &amp; Return</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CENTER CORE BLITZ (FAMILY FEUD) MODAL ==================== -->
+  <div id="modal-core" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feud-prompt">
+    <div class="modal-card modal-card-wide">
+      <div class="feud-header">
+        <div class="feud-top-row">
+          <button id="btn-core-reroll" type="button" class="tool-btn" data-i18n="swapSurvey">Swap Survey</button>
+          <span id="feud-tag" class="feud-tag">CORE BLITZ &middot; TOP 5</span>
+          <button id="btn-core-close" type="button" class="icon-close-btn" aria-label="Close Core Blitz">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <h2 id="feud-prompt" class="feud-prompt" dir="ltr"></h2>
+      </div>
+
+      <div class="feud-meta-bar">
+        <div class="feud-meta-col feud-meta-start">
+          <div class="meta-kicker" data-i18n="potTotal">POT TOTAL</div>
+          <div id="feud-pot" class="feud-pot tabular">0 / 1,000 PTS</div>
+        </div>
+        <div class="feud-meta-col feud-meta-center">
+          <div class="meta-kicker" data-i18n="controllingTeam">CONTROLLING TEAM</div>
+          <div class="seg-control">
+            <button id="feud-ctrl-0" type="button" class="seg-btn active"></button>
+            <button id="feud-ctrl-1" type="button" class="seg-btn"></button>
+          </div>
+        </div>
+        <div class="feud-meta-col feud-meta-end">
+          <div class="meta-kicker" data-i18n="strikesHint">STRIKES (3 = STEAL)</div>
+          <div class="feud-strikes" id="feud-strikes">
+            <div class="strike-box" aria-label="Strike 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></div>
+            <div class="strike-box" aria-label="Strike 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></div>
+            <div class="strike-box" aria-label="Strike 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feud-board" class="feud-board"></div>
+
+      <div class="feud-guess-row">
+        <input id="feud-guess-input" class="text-input" type="text" aria-label="Type spoken survey guess" placeholder="Type spoken answer &amp; press Enter (spoiler-free host check)" />
+        <button id="btn-feud-check" type="button" class="btn btn-primary" data-i18n="check">CHECK</button>
+        <button id="btn-feud-strike" type="button" class="btn btn-warm" data-i18n="strike">STRIKE</button>
+      </div>
+
+      <div id="feud-feedback" class="feud-feedback">
+        Click any slot to flip manually, or type spoken guesses above!
+      </div>
+
+      <div class="q-actions">
+        <button id="btn-feud-award-0" type="button" class="btn btn-t1"></button>
+        <button id="btn-feud-award-1" type="button" class="btn btn-t2"></button>
+        <button id="btn-feud-reveal-all" type="button" class="btn btn-ghost" data-i18n="revealAll">Reveal All</button>
+        <button id="btn-feud-skip" type="button" class="btn btn-ghost" data-i18n="finishCoreNone">End Core (No Pot)</button>
+      </div>
+
+      <div id="strike-splash" class="strike-splash hidden" aria-hidden="true">
+        <span class="strike-splash-card">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"><line x1="14" y1="14" x2="50" y2="50"/><line x1="50" y1="14" x2="14" y2="50"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card modal-card-sm">
+      <div class="q-top-bar">
+        <strong id="settings-title" class="modal-heading" data-i18n="settingsTitle">GAME SETTINGS</strong>
+        <button id="btn-settings-close" type="button" class="icon-close-btn" aria-label="Close Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-list">
+        <!-- Language Toggle (English default | Arabic translation) -->
+        <div class="setting-row setting-row-top">
+          <label class="setting-label" data-i18n="languageLabel">Interface Language</label>
+          <div class="seg-control" id="lang-setting">
+            <button type="button" class="seg-btn active" data-val="en">English</button>
+            <button type="button" class="seg-btn" data-val="ar">العربية</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <label class="setting-label" data-i18n="paletteLabel">Studio Palette</label>
+          <div class="theme-picker-grid" id="theme-picker-grid">
+            <button type="button" class="theme-tile active" data-theme-choice="ceramic">
+              <span class="theme-tile-swatches">
+                <span style="background:#F4EFE6"></span><span style="background:#2648C8"></span><span style="background:#D94B2B"></span>
+              </span>
+              <strong data-i18n="themeCeramic">Kiln Ceramic</strong>
+            </button>
+            <button type="button" class="theme-tile" data-theme-choice="sunlit">
+              <span class="theme-tile-swatches">
+                <span style="background:#F8EFE0"></span><span style="background:#C64624"></span><span style="background:#247356"></span>
+              </span>
+              <strong data-i18n="themeSunlit">Sunlit Clay</strong>
+            </button>
+            <button type="button" class="theme-tile" data-theme-choice="studio">
+              <span class="theme-tile-swatches">
+                <span style="background:#ECEFF3"></span><span style="background:#DC481E"></span><span style="background:#2152CE"></span>
+              </span>
+              <strong data-i18n="themeStudio">Analog Mist</strong>
+            </button>
+            <button type="button" class="theme-tile" data-theme-choice="astrolabe">
+              <span class="theme-tile-swatches">
+                <span style="background:#131926"></span><span style="background:#E5AF46"></span><span style="background:#2BA88E"></span>
+              </span>
+              <strong data-i18n="themeAstrolabe">Astrolabe</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" data-i18n="clockLabel">Question Clock</label>
+          <div class="seg-control" id="timer-setting">
+            <button type="button" class="seg-btn" data-val="20">20s</button>
+            <button type="button" class="seg-btn active" data-val="30">30s</button>
+            <button type="button" class="seg-btn" data-val="45">45s</button>
+            <button type="button" class="seg-btn" data-val="0" data-i18n="off">Off</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" data-i18n="firstPickLabel">First Pick</label>
+          <div class="seg-control" id="starter-setting">
+            <button type="button" class="seg-btn active" data-val="0" data-i18n="team1Short">Team 1</button>
+            <button type="button" class="seg-btn" data-val="1" data-i18n="team2Short">Team 2</button>
+            <button type="button" class="seg-btn" data-val="random" data-i18n="coinFlip">Coin Flip</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" data-i18n="sfxLabel">Game Sound FX</label>
+          <div class="seg-control" id="sfx-setting">
+            <button type="button" class="seg-btn active" data-val="1" data-i18n="on">On</button>
+            <button type="button" class="seg-btn" data-val="0" data-i18n="muted">Muted</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-cta">
+        <button id="btn-settings-done" type="button" class="btn btn-primary">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span data-i18n="saveClose">SAVE &amp; CLOSE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VISUAL GAME-SHOW HOW TO PLAY MODAL ==================== -->
+  <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-card modal-card-guide">
+      <div class="q-top-bar">
+        <div class="guide-header-stack">
+          <span class="guide-eyebrow" data-i18n="guideEyebrow">QUICK GAME GUIDE</span>
+          <strong id="rules-title" class="modal-heading" data-i18n="rulesTitle">HOW TO PLAY LAMMA</strong>
+        </div>
+        <button id="btn-rules-close" type="button" class="icon-close-btn" aria-label="Close Rules">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="guide-steps">
+        <!-- STEP 1: DRAFT & RINGS -->
+        <div class="guide-card">
+          <div class="guide-step-head">
+            <span class="guide-step-badge tone-cobalt">01</span>
+            <h3 data-i18n="step1Title">Draft 6 Categories &amp; Pick a Ring</h3>
+          </div>
+          <p class="guide-step-desc" data-i18n="step1Desc">Each team picks 3 photo packs (6 total) to build the wheel. Answer out loud before the host reveals the answer. Closer to the center = harder &amp; worth more!</p>
+          <div class="guide-ring-pills">
+            <div class="ring-demo-pill ring-demo-200"><span class="ring-pts tabular">200</span><span data-i18n="outerEasy">Outer · Easy</span></div>
+            <div class="ring-demo-pill ring-demo-400"><span class="ring-pts tabular">400</span><span data-i18n="midMed">Mid · Medium</span></div>
+            <div class="ring-demo-pill ring-demo-600"><span class="ring-pts tabular">600</span><span data-i18n="innerHard">Inner · Hard</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: COMBO BONUSES -->
+        <div class="guide-card">
+          <div class="guide-step-head">
+            <span class="guide-step-badge tone-gold">02</span>
+            <h3 data-i18n="step2Title">Trigger Board Combos &amp; Streaks</h3>
+          </div>
+          <div class="guide-combo-grid">
+            <div class="combo-tile">
+              <svg class="combo-mini-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M24 24 L13 6 A21 21 0 0 1 35 6 Z" fill="var(--accent)" opacity="0.9" />
+                <circle cx="24" cy="24" r="21" stroke="var(--border-strong)" stroke-width="1.5" />
+                <circle cx="24" cy="24" r="14" stroke="var(--surface)" stroke-width="1.5" />
+                <circle cx="24" cy="24" r="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+              </svg>
+              <strong data-i18n="comboSectorTitle">Sector Lock</strong>
+              <span class="combo-pts">+400</span>
+              <small data-i18n="comboSectorDesc">Win all 3 rings in one category</small>
+            </div>
+
+            <div class="combo-tile">
+              <svg class="combo-mini-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="19" stroke="var(--border-strong)" stroke-width="6" opacity="0.28" />
+                <path d="M8 15 A19 19 0 0 1 40 15" stroke="var(--gold)" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="24" cy="24" r="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+              </svg>
+              <strong data-i18n="comboArcTitle">Arc Surge</strong>
+              <span class="combo-pts">+300 / +500 / +700</span>
+              <small data-i18n="comboArcDesc">Win 3 side-by-side tiles in one ring</small>
+            </div>
+
+            <div class="combo-tile">
+              <svg class="combo-mini-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="19" fill="var(--warm-soft)" />
+                <polygon points="26,8 13,26 23,26 21,40 35,21 25,21" fill="var(--warm)" />
+              </svg>
+              <strong data-i18n="comboStreakTitle">Hot Streak</strong>
+              <span class="combo-pts">1.25x &rarr; 1.5x</span>
+              <small data-i18n="comboStreakDesc">Win back-to-back to multiply points</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: THREE LIFELINES -->
+        <div class="guide-card">
+          <div class="guide-step-head">
+            <span class="guide-step-badge tone-sage">03</span>
+            <h3 data-i18n="step3Title">Use Your 3 Lifelines (Once Per Team)</h3>
+          </div>
+          <div class="guide-perks-list">
+            <div class="guide-perk-row">
+              <span class="perk-ico-wrap perk-tone-sage">
+                <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <strong data-i18n="perkCallTitle">Call a Friend</strong>
+                <span data-i18n="guideCallDesc">Pauses the clock for a 60-second phone or Discord call.</span>
+              </div>
+            </div>
+            <div class="guide-perk-row">
+              <span class="perk-ico-wrap perk-tone-cobalt">
+                <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <strong data-i18n="perkShotTitle">Second Shot</strong>
+                <span data-i18n="guideShotDesc">Get a second guess (+15s) if your first answer misses.</span>
+              </div>
+            </div>
+            <div class="guide-perk-row">
+              <span class="perk-ico-wrap perk-tone-gold">
+                <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <div>
+                <strong data-i18n="perkDoubleTitle">Double Down (2x)</strong>
+                <span data-i18n="guideDoubleDesc">Doubles your payout on a hit — but costs 50% base value if you miss!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: CORE BLITZ FINALE -->
+        <div class="guide-card guide-card-finale">
+          <div class="guide-step-head">
+            <span class="guide-step-badge tone-warm">04</span>
+            <h3 data-i18n="step4Title">Crack the 1,000-pt Core Blitz Finale</h3>
+          </div>
+          <p class="guide-step-desc" data-i18n="step4Desc">Once 6 tiles are cleared (or tap the Core twice for Host Early Launch), the center opens a Family Feud Top-5 survey! Flip answers to build the pot — 3 Strikes hands the rival team a steal!</p>
+        </div>
+      </div>
+
+      <div class="modal-footer-cta">
+        <button id="btn-rules-done" type="button" class="btn btn-primary">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span data-i18n="letsPlay">GOT IT — LET'S PLAY!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Engine Scripts -->
+  <script src="js/data/categories_gaming.js"></script>
+  <script src="js/data/categories_pop.js"></script>
+  <script src="js/data/categories_knowledge.js"></script>
+  <script src="js/data/core_blitz.js"></script>
+  <script src="js/data/media_clues.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
